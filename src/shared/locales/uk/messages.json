@@ -655,7 +655,11 @@
     "task-actions-section": "Дії із завданнями",
     "request-section": "Запити",
     "connection-section": "Підключення",
-    "bt-protocol-section": "Протокол"
+    "bt-protocol-section": "Протокол",
+    "proxy-profiles": "Збережені проксі",
+    "proxy-profile-add": "Додати проксі",
+    "proxy-profile-name": "Назва",
+    "proxy-profile-hint": "Багаторазові проксі-сервери. Виберіть один тут або для окремого завдання завантаження."
   },
   "task": {
     "scope-all": "Усі",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Відпустіть, щоб додати торенти",
     "drop-torrent-only": "Сюди можна перетягнути лише файли .torrent",
     "connecting": "Підключення…",
-    "drop-to-add": "Відпустіть, щоб додати"
+    "drop-to-add": "Відпустіть, щоб додати",
+    "proxy-saved": "Збережений проксі"
   },
   "media": {
     "probing": "Аналіз медіа",

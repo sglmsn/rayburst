@@ -655,7 +655,11 @@
     "task-actions-section": "Thao tác tác vụ",
     "request-section": "Yêu cầu",
     "connection-section": "Kết nối",
-    "bt-protocol-section": "Giao thức"
+    "bt-protocol-section": "Giao thức",
+    "proxy-profiles": "Proxy đã lưu",
+    "proxy-profile-add": "Thêm proxy",
+    "proxy-profile-name": "Tên",
+    "proxy-profile-hint": "Máy chủ proxy có thể dùng lại. Chọn một máy chủ tại đây hoặc cho một tác vụ tải xuống cụ thể."
   },
   "task": {
     "scope-all": "Tất cả",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Thả để thêm torrent",
     "drop-torrent-only": "Chỉ có thể thả tệp .torrent vào đây",
     "connecting": "Đang kết nối…",
-    "drop-to-add": "Thả để thêm"
+    "drop-to-add": "Thả để thêm",
+    "proxy-saved": "Proxy đã lưu"
   },
   "media": {
     "probing": "Đang phân tích nội dung",

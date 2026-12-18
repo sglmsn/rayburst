@@ -655,7 +655,11 @@
     "task-actions-section": "Acțiuni pentru sarcini",
     "request-section": "Cereri",
     "connection-section": "Conexiune",
-    "bt-protocol-section": "Protocol"
+    "bt-protocol-section": "Protocol",
+    "proxy-profiles": "Proxy salvate",
+    "proxy-profile-add": "Adaugă proxy",
+    "proxy-profile-name": "Nume",
+    "proxy-profile-hint": "Servere proxy reutilizabile. Alege unul aici sau pentru o sarcină de descărcare individuală."
   },
   "task": {
     "scope-all": "Toate",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Eliberați pentru a adăuga torrente",
     "drop-torrent-only": "Aici se pot plasa doar fișiere .torrent",
     "connecting": "Se conectează…",
-    "drop-to-add": "Plasați pentru a adăuga"
+    "drop-to-add": "Plasați pentru a adăuga",
+    "proxy-saved": "Proxy salvat"
   },
   "media": {
     "probing": "Analizare conținut",

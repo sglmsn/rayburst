@@ -655,7 +655,11 @@
     "task-actions-section": "タスク操作",
     "request-section": "リクエスト",
     "connection-section": "接続",
-    "bt-protocol-section": "プロトコル"
+    "bt-protocol-section": "プロトコル",
+    "proxy-profiles": "保存済みプロキシ",
+    "proxy-profile-add": "プロキシを追加",
+    "proxy-profile-name": "名前",
+    "proxy-profile-hint": "再利用できるプロキシサーバーです。ここで、または個別のダウンロードタスクで選択できます。"
   },
   "task": {
     "scope-all": "すべて",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "ドロップしてトレントを追加",
     "drop-torrent-only": "ドロップできるのは .torrent ファイルのみです",
     "connecting": "接続中…",
-    "drop-to-add": "ドロップして追加"
+    "drop-to-add": "ドロップして追加",
+    "proxy-saved": "保存済みプロキシ"
   },
   "media": {
     "probing": "メディアを解析中",

@@ -655,7 +655,11 @@
     "task-actions-section": "任務操作",
     "request-section": "請求",
     "connection-section": "連線",
-    "bt-protocol-section": "協定"
+    "bt-protocol-section": "協定",
+    "proxy-profiles": "已儲存的代理",
+    "proxy-profile-add": "新增代理",
+    "proxy-profile-name": "名稱",
+    "proxy-profile-hint": "可重複使用的代理伺服器，可在此處或單一下載工作中選擇。"
   },
   "task": {
     "scope-all": "全部",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "放開以新增種子",
     "drop-torrent-only": "只能拖入 .torrent 種子檔案",
     "connecting": "連線中…",
-    "drop-to-add": "放開以新增"
+    "drop-to-add": "放開以新增",
+    "proxy-saved": "已儲存的代理"
   },
   "media": {
     "probing": "正在探測媒體",

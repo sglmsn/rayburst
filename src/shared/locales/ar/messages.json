@@ -655,7 +655,11 @@
     "task-actions-section": "إجراءات المهام",
     "request-section": "الطلبات",
     "connection-section": "الاتصال",
-    "bt-protocol-section": "البروتوكول"
+    "bt-protocol-section": "البروتوكول",
+    "proxy-profiles": "الوكلاء المحفوظون",
+    "proxy-profile-add": "إضافة وكيل",
+    "proxy-profile-name": "الاسم",
+    "proxy-profile-hint": "خوادم وكيل قابلة لإعادة الاستخدام. اختر أحدها هنا أو لمهمة تنزيل محددة."
   },
   "task": {
     "scope-all": "الكل",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "أفلِت لإضافة ملفات التورنت",
     "drop-torrent-only": "يمكن إفلات ملفات .torrent فقط هنا",
     "connecting": "جارٍ الاتصال…",
-    "drop-to-add": "أفلت للإضافة"
+    "drop-to-add": "أفلت للإضافة",
+    "proxy-saved": "وكيل محفوظ"
   },
   "media": {
     "probing": "جارٍ فحص الوسائط",

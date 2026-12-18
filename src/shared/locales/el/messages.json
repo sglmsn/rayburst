@@ -655,7 +655,11 @@
     "task-actions-section": "Ενέργειες εργασιών",
     "request-section": "Αιτήματα",
     "connection-section": "Σύνδεση",
-    "bt-protocol-section": "Πρωτόκολλο"
+    "bt-protocol-section": "Πρωτόκολλο",
+    "proxy-profiles": "Αποθηκευμένα proxy",
+    "proxy-profile-add": "Προσθήκη proxy",
+    "proxy-profile-name": "Όνομα",
+    "proxy-profile-hint": "Επαναχρησιμοποιήσιμοι διακομιστές proxy. Επιλέξτε έναν εδώ ή για μία μεμονωμένη λήψη."
   },
   "task": {
     "scope-all": "Όλα",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Αφήστε για προσθήκη torrent",
     "drop-torrent-only": "Εδώ μπορείτε να αφήσετε μόνο αρχεία .torrent",
     "connecting": "Σύνδεση…",
-    "drop-to-add": "Αφήστε για προσθήκη"
+    "drop-to-add": "Αφήστε για προσθήκη",
+    "proxy-saved": "Αποθηκευμένο proxy"
   },
   "media": {
     "probing": "Ανάλυση πολυμέσων",

@@ -655,7 +655,11 @@
     "task-actions-section": "การจัดการงาน",
     "request-section": "คำขอ",
     "connection-section": "การเชื่อมต่อ",
-    "bt-protocol-section": "โปรโตคอล"
+    "bt-protocol-section": "โปรโตคอล",
+    "proxy-profiles": "พร็อกซีที่บันทึกไว้",
+    "proxy-profile-add": "เพิ่มพร็อกซี",
+    "proxy-profile-name": "ชื่อ",
+    "proxy-profile-hint": "เซิร์ฟเวอร์พร็อกซีที่นำกลับมาใช้ซ้ำได้ เลือกหนึ่งรายการที่นี่หรือสำหรับงานดาวน์โหลดแต่ละงาน"
   },
   "task": {
     "scope-all": "ทั้งหมด",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "ปล่อยเพื่อเพิ่มทอร์เรนต์",
     "drop-torrent-only": "ลากมาวางได้เฉพาะไฟล์ .torrent เท่านั้น",
     "connecting": "กำลังเชื่อมต่อ…",
-    "drop-to-add": "ปล่อยเพื่อเพิ่ม"
+    "drop-to-add": "ปล่อยเพื่อเพิ่ม",
+    "proxy-saved": "พร็อกซีที่บันทึกไว้"
   },
   "media": {
     "probing": "กำลังตรวจสอบสื่อ",

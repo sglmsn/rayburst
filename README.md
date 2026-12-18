@@ -52,7 +52,7 @@ Every transition and micro-interaction has been carefully tuned to follow [Mater
 - **System integration** — Tray operation, optional tray speed display, macOS Dock badge/progress, protocol handlers for `magnet://`, `ed2k://`, `thunder://`, and `rayburst://`
 - **Lightweight mode** — Destroys every WebView, the floating orb included, on minimize-to-tray while Rust keeps the engine, task monitor, notifications, history, and extension routing alive
 - **Notifications and power options** — Native task start/complete/failure notifications, keep-awake during downloads, and optional shutdown after completion
-- **Network controls** — Scoped proxy support for downloads, app updates, and tracker updates, plus system proxy detection
+- **Network controls** — Scoped proxy support for downloads, app updates, and tracker updates, reusable saved proxies selectable per task, plus system proxy detection
 - **Auto-update channels** — Stable, Beta, and Latest Across Channels policies with separate download and install phases
 - **Diagnostics** — Structured logs, exportable diagnostic ZIPs, database integrity checks and Linux GPU rendering fallback
 - **Personalization** — Light/dark/system theme, 10 color schemes, 27 languages, and first-launch system language detection

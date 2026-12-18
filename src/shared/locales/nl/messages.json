@@ -655,7 +655,11 @@
     "task-actions-section": "Taakacties",
     "request-section": "Verzoeken",
     "connection-section": "Verbinding",
-    "bt-protocol-section": "Protocol"
+    "bt-protocol-section": "Protocol",
+    "proxy-profiles": "Opgeslagen proxy's",
+    "proxy-profile-add": "Proxy toevoegen",
+    "proxy-profile-name": "Naam",
+    "proxy-profile-hint": "Herbruikbare proxyservers. Kies er hier een of voor een afzonderlijke downloadtaak."
   },
   "task": {
     "scope-all": "Alle",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Loslaten om torrents toe te voegen",
     "drop-torrent-only": "Hier kunnen alleen .torrent-bestanden worden neergezet",
     "connecting": "Verbinden…",
-    "drop-to-add": "Loslaten om toe te voegen"
+    "drop-to-add": "Loslaten om toe te voegen",
+    "proxy-saved": "Opgeslagen proxy"
   },
   "media": {
     "probing": "Media onderzoeken",

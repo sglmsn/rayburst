@@ -17,7 +17,7 @@ import {
   isNumericValueValid,
 } from '@shared/configConstraints'
 import { getAllowedColorSchemeIds, normalizeCustomColorScheme } from '@shared/utils/colorSchemeConfig'
-import { normalizeProxyMode } from '@shared/utils/proxy'
+import { normalizeProxyMode, normalizeProxyProfiles } from '@shared/utils/proxy'
 import type { AppConfig, ClipboardConfig, ProxyConfig } from '@shared/types'
 import { normalizeSiteRules } from './siteRules'
 import { normalizeFileCategory } from '@shared/utils/fileCategory'
@@ -362,6 +362,9 @@ export function hydrateAppConfig(saved?: Partial<AppConfig> | null): HydratedApp
   const record = merged as Record<string, unknown>
 
   merged.proxy = normalizeProxy(input?.proxy ?? merged.proxy, repairs)
+  const proxyProfilesBefore = JSON.stringify(merged.proxyProfiles)
+  merged.proxyProfiles = normalizeProxyProfiles(merged.proxyProfiles)
+  if (JSON.stringify(merged.proxyProfiles) !== proxyProfilesBefore) repairs.push('proxyProfiles')
   merged.clipboard = normalizeClipboard(input?.clipboard ?? merged.clipboard)
   merged.taskManualOrder = normalizeTaskManualOrder(input?.taskManualOrder ?? merged.taskManualOrder, repairs)
   merged.taskSort = normalizeTaskSort(input?.taskSort ?? merged.taskSort, repairs)

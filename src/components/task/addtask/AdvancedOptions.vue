@@ -21,7 +21,8 @@ import { SearchOutline } from '@vicons/ionicons5'
 import type { TaskProxyMode } from '@shared/utils/proxy'
 import UserAgentPopover from '@/components/common/UserAgentPopover.vue'
 import SpeedLimitInput from '@/components/common/SpeedLimitInput.vue'
-import type { UserAgentProfile, UserAgentRule } from '@shared/types'
+import SavedProxySelect from '@/components/common/SavedProxySelect.vue'
+import type { ProxyProfile, UserAgentProfile, UserAgentRule } from '@shared/types'
 import { parseChecksum } from '@shared/utils/checksum'
 
 const { t } = useI18n()
@@ -42,6 +43,8 @@ const props = defineProps<{
   customProxy: string
   customProxyUsername?: string
   customProxyPassword?: string
+  /** Reusable proxy servers offered by the proxy picker. */
+  proxyProfiles: ProxyProfile[]
   /** Turning the proxy on follows the system's, as the preferences say. */
   followsSystemProxy?: boolean
   speedLimit?: string
@@ -88,6 +91,11 @@ function cleanUserAgent() {
 }
 
 const message = useAppMessage()
+function applySavedProxy(profile: ProxyProfile) {
+  emit('update:customProxy', profile.server)
+  emit('update:customProxyUsername', profile.username)
+  emit('update:customProxyPassword', profile.password)
+}
 const { detecting: detectingProxy, detect: detectProxy } = useSystemProxyDetect({
   onSuccess(info) {
     emit('update:customProxy', info.server)
@@ -248,6 +256,13 @@ const { detecting: detectingProxy, detect: detectProxy } = useSystemProxyDetect(
         <NCollapseTransition :show="proxyMode === 'manual'">
           <div class="proxy-radio-group">
             <div class="custom-proxy-input">
+              <SavedProxySelect
+                :profiles="proxyProfiles"
+                :server="customProxy"
+                :username="customProxyUsername"
+                :password="customProxyPassword"
+                @select="applySavedProxy"
+              />
               <NInput
                 :value="customProxy"
                 placeholder="http://host:port"

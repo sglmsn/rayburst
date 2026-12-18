@@ -655,7 +655,11 @@
     "task-actions-section": "Feladatműveletek",
     "request-section": "Kérések",
     "connection-section": "Kapcsolat",
-    "bt-protocol-section": "Protokoll"
+    "bt-protocol-section": "Protokoll",
+    "proxy-profiles": "Mentett proxyk",
+    "proxy-profile-add": "Proxy hozzáadása",
+    "proxy-profile-name": "Név",
+    "proxy-profile-hint": "Újrahasználható proxyszerverek. Válasszon egyet itt vagy egy adott letöltési feladathoz."
   },
   "task": {
     "scope-all": "Összes",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Engedje el a torrentek hozzáadásához",
     "drop-torrent-only": "Ide csak .torrent fájlok húzhatók",
     "connecting": "Csatlakozás…",
-    "drop-to-add": "Engedje el a hozzáadáshoz"
+    "drop-to-add": "Engedje el a hozzáadáshoz",
+    "proxy-saved": "Mentett proxy"
   },
   "media": {
     "probing": "Média vizsgálata",

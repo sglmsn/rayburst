@@ -18,6 +18,7 @@ import {
   validateNetworkForm,
 } from '@/composables/useNetworkPreference'
 import { proxySwitchValueToMode } from '@shared/utils/proxy'
+import type { ProxyProfile } from '@shared/types'
 
 import userAgentMap from '@shared/ua'
 import { hasUnsafeHeaderChars, sanitizeHeaderValue } from '@shared/utils/headerSanitize'
@@ -42,6 +43,8 @@ import PreferenceActionRegistration from './PreferenceActionRegistration.vue'
 import PreferenceHintLabel from './PreferenceHintLabel.vue'
 import UserAgentManager from './UserAgentManager.vue'
 import SiteRulesEditor from './SiteRulesEditor.vue'
+import ProxyProfilesEditor from './ProxyProfilesEditor.vue'
+import SavedProxySelect from '@/components/common/SavedProxySelect.vue'
 import { SearchOutline } from '@vicons/ionicons5'
 
 const { t } = useI18n()
@@ -144,6 +147,13 @@ function handleProxySwitch(value: boolean) {
   form.value.proxy.mode = proxySwitchValueToMode(value, form.value.proxy.server)
 }
 
+function applySavedProxy(profile: ProxyProfile) {
+  form.value.proxy.server = profile.server
+  form.value.proxy.username = profile.username
+  form.value.proxy.password = profile.password
+  form.value.proxy.mode = 'manual'
+}
+
 onMounted(() => {
   Object.assign(form.value, buildForm())
   resetSnapshot()
@@ -175,6 +185,15 @@ onMounted(() => {
                 <NRadioButton value="system">{{ t('preferences.proxy-source-system') }}</NRadioButton>
                 <NRadioButton value="manual">{{ t('preferences.proxy-source-manual') }}</NRadioButton>
               </NRadioGroup>
+            </NFormItem>
+            <NFormItem v-if="form.proxy.mode === 'manual'" :label="t('task.proxy-saved')">
+              <SavedProxySelect
+                :profiles="form.proxyProfiles"
+                :server="form.proxy.server"
+                :username="form.proxy.username"
+                :password="form.proxy.password"
+                @select="applySavedProxy"
+              />
             </NFormItem>
             <NFormItem v-if="form.proxy.mode === 'manual'">
               <template #label>
@@ -221,6 +240,9 @@ onMounted(() => {
             </NFormItem>
           </div>
         </div>
+        <NFormItem :label="t('preferences.proxy-profiles')" label-placement="top">
+          <ProxyProfilesEditor v-model:value="form.proxyProfiles" />
+        </NFormItem>
 
         <!-- DNS -->
         <NDivider title-placement="left">DNS</NDivider>

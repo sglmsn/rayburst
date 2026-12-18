@@ -655,7 +655,11 @@
     "task-actions-section": "Действия с задачами",
     "request-section": "Запросы",
     "connection-section": "Подключение",
-    "bt-protocol-section": "Протокол"
+    "bt-protocol-section": "Протокол",
+    "proxy-profiles": "Сохранённые прокси",
+    "proxy-profile-add": "Добавить прокси",
+    "proxy-profile-name": "Имя",
+    "proxy-profile-hint": "Повторно используемые прокси-серверы. Выберите один здесь или для отдельной задачи загрузки."
   },
   "task": {
     "scope-all": "Все",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Отпустите, чтобы добавить торренты",
     "drop-torrent-only": "Сюда можно перетащить только файлы .torrent",
     "connecting": "Подключение…",
-    "drop-to-add": "Отпустите, чтобы добавить"
+    "drop-to-add": "Отпустите, чтобы добавить",
+    "proxy-saved": "Сохранённый прокси"
   },
   "media": {
     "probing": "Анализ медиа",

@@ -3,9 +3,11 @@ import { PROXY_SCOPES } from '@shared/constants'
 import {
   buildDownloadProxyOptions,
   buildTaskProxyOptions,
+  findMatchingProxyProfile,
   getDefaultTaskProxyMode,
   getDownloadProxy,
   isValidAria2ProxyUrl,
+  normalizeProxyProfiles,
   normalizeProxyMode,
   proxySwitchValueToMode,
   resolveAppProxyUrl,
@@ -141,5 +143,69 @@ describe('isValidAria2ProxyUrl', () => {
     ]) {
       expect(isValidAria2ProxyUrl(value), value).toBe(false)
     }
+  })
+})
+
+describe('saved proxy profiles', () => {
+  const profile = {
+    id: 'office',
+    name: 'Office',
+    enabled: true,
+    server: 'http://10.0.0.2:8080',
+    username: 'user',
+    password: 'pass',
+  }
+
+  it('matches a saved proxy by server and credentials', () => {
+    expect(
+      findMatchingProxyProfile([profile], {
+        server: ' http://10.0.0.2:8080 ',
+        username: ' user ',
+        password: 'pass',
+      }),
+    ).toEqual(profile)
+  })
+
+  it('does not match a saved proxy with different credentials', () => {
+    expect(
+      findMatchingProxyProfile([profile], {
+        server: 'http://10.0.0.2:8080',
+        username: 'user',
+        password: 'other',
+      }),
+    ).toBeUndefined()
+  })
+
+  it('normalizes saved proxies and drops entries without a server', () => {
+    const profiles = normalizeProxyProfiles([
+      {
+        id: ' office ',
+        name: ' Office ',
+        enabled: false,
+        server: ' http://10.0.0.2:8080 ',
+        username: ' user ',
+        password: ' pass ',
+      },
+      { id: 'draft', name: 'Draft', enabled: true, server: '   ', username: '', password: '' },
+    ])
+
+    expect(profiles).toEqual([
+      {
+        id: 'office',
+        name: 'Office',
+        enabled: false,
+        server: 'http://10.0.0.2:8080',
+        username: 'user',
+        password: ' pass ',
+      },
+    ])
+  })
+
+  it('generates an id for a saved proxy without one', () => {
+    const profiles = normalizeProxyProfiles([{ server: 'http://10.0.0.2:8080' }])
+
+    expect(profiles).toHaveLength(1)
+    expect(profiles[0].id).toBeTruthy()
+    expect(profiles[0].enabled).toBe(true)
   })
 })

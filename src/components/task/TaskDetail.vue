@@ -42,6 +42,7 @@ import {
 import { useTaskDetailOptions } from '@/composables/useTaskDetailOptions'
 import { replaceTaskUri } from '@/api/aria2'
 import SpeedLimitInput from '@/components/common/SpeedLimitInput.vue'
+import SavedProxySelect from '@/components/common/SavedProxySelect.vue'
 import {
   buildBtHealthSummary,
   buildMediaDetailRows,
@@ -57,7 +58,7 @@ import { useHistoryStore } from '@/stores/history'
 import { useAppMessage } from '@/composables/useAppMessage'
 import { useSystemProxyDetect } from '@/composables/useSystemProxyDetect'
 import { getAddedAt } from '@/composables/useTaskOrder'
-import type { Aria2Task, Aria2File, UserAgentProfile } from '@shared/types'
+import type { Aria2Task, Aria2File, ProxyProfile, UserAgentProfile } from '@shared/types'
 import UserAgentPopover from '@/components/common/UserAgentPopover.vue'
 import { renderDetailCopyableText } from './detail/TaskDetailShared'
 import { mediaStateLabel, mediaStatusLabel, canSelectMedia } from '@shared/utils/media'
@@ -148,6 +149,12 @@ const { detecting: detectingProxy, detect: detectProxy } = useSystemProxyDetect(
 function selectTaskUserAgentProfile(profile: UserAgentProfile) {
   optForm.userAgent = profile.value
   preferenceStore.recordRecentUserAgentProfile(profile.id)
+}
+
+function applySavedTaskProxy(profile: ProxyProfile) {
+  optForm.customProxy = profile.server
+  optForm.customProxyUsername = profile.username
+  optForm.customProxyPassword = profile.password
 }
 
 function copyLabel(label: string, fallback: string): string {
@@ -719,6 +726,14 @@ async function onFileRenamed() {
                   <NCollapseTransition :show="optForm.proxyMode === 'manual'">
                     <div class="proxy-radio-group">
                       <div class="custom-proxy-input">
+                        <SavedProxySelect
+                          :profiles="preferenceStore.config.proxyProfiles"
+                          :server="optForm.customProxy"
+                          :username="optForm.customProxyUsername"
+                          :password="optForm.customProxyPassword"
+                          :disabled="!optCanModify"
+                          @select="applySavedTaskProxy"
+                        />
                         <NInput
                           v-model:value="optForm.customProxy"
                           :readonly="!optCanModify"

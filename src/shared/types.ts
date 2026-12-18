@@ -324,6 +324,16 @@ export interface ProxyConfig {
   scope?: string[]
 }
 
+/** A reusable, named proxy server that the global proxy or a task can pick. */
+export interface ProxyProfile {
+  id: string
+  name: string
+  enabled: boolean
+  server: string
+  username: string
+  password: string
+}
+
 /** Result from the `get_system_proxy` Tauri command.
  *  Mirrors the Rust `SystemProxyInfo` struct (camelCase via serde). */
 export interface SystemProxyInfo {
@@ -536,6 +546,8 @@ export interface AppConfig {
   tempFilesDir: string
   cookie: string
   proxy: ProxyConfig
+  /** Reusable proxy servers offered by the global proxy and task dialogs. */
+  proxyProfiles: ProxyProfile[]
   clipboard: ClipboardConfig
   /** One policy owns confirmation and window activation for extension downloads. */
   extensionDownloadBehavior: 'confirm' | 'background' | 'show'

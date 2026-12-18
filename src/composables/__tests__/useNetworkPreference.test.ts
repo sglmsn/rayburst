@@ -94,4 +94,39 @@ describe('Network preference contract', () => {
     form.proxy.server = 'ftp://127.0.0.1:21'
     expect(validateNetworkForm(form)).toBe('preferences.invalid-proxy-url')
   })
+
+  it('persists saved proxy servers without empty drafts', () => {
+    const form = buildNetworkForm(createDefaultAppConfig())
+    form.proxyProfiles = [
+      {
+        id: 'office',
+        name: ' Office ',
+        enabled: true,
+        server: ' http://10.0.0.2:8080 ',
+        username: ' user ',
+        password: 'pass',
+      },
+      { id: 'draft', name: 'Draft', enabled: true, server: '', username: '', password: '' },
+    ]
+
+    expect(transformNetworkForStore(form).proxyProfiles).toEqual([
+      {
+        id: 'office',
+        name: 'Office',
+        enabled: true,
+        server: 'http://10.0.0.2:8080',
+        username: 'user',
+        password: 'pass',
+      },
+    ])
+  })
+
+  it('rejects an invalid saved proxy server', () => {
+    const form = buildNetworkForm(createDefaultAppConfig())
+    form.proxyProfiles = [
+      { id: 'bad', name: 'Bad', enabled: true, server: 'ftp://127.0.0.1:21', username: '', password: '' },
+    ]
+
+    expect(validateNetworkForm(form)).toBe('preferences.invalid-proxy-url')
+  })
 })

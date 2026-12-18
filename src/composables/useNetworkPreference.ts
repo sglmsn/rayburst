@@ -8,7 +8,7 @@
  * Proxy validation logic is co-located here since it is only used in
  * this tab's save flow.
  */
-import type { AppConfig, SiteRule, UserAgentProfile, UserAgentRule } from '@shared/types'
+import type { AppConfig, ProxyProfile, SiteRule, UserAgentProfile, UserAgentRule } from '@shared/types'
 import { isValidSiteHostPattern } from '@shared/utils/siteRules'
 import { PROXY_SCOPE_OPTIONS, DEFAULT_APP_CONFIG as D } from '@shared/constants'
 import { hasProxyScope, isValidAria2ProxyUrl, isValidBtProxyUrl } from '@shared/utils/proxy'
@@ -27,6 +27,7 @@ export interface NetworkForm {
     bypass: string
     scope: string[]
   }
+  proxyProfiles: ProxyProfile[]
   enableUpnp: boolean
   connectTimeout: number
   timeout: number
@@ -77,6 +78,7 @@ export function buildNetworkForm(config: AppConfig): NetworkForm {
       bypass: proxy.bypass ?? D.proxy.bypass,
       scope: proxy.scope ?? [...PROXY_SCOPE_OPTIONS],
     },
+    proxyProfiles: config.proxyProfiles.map((profile) => ({ ...profile })),
     enableUpnp: config.enableUpnp,
     connectTimeout: config.connectTimeout,
     timeout: config.timeout,
@@ -114,7 +116,19 @@ export function buildNetworkSystemConfig(f: NetworkForm): Record<string, string>
  * Preserves port values as numbers and proxy as nested object.
  */
 export function transformNetworkForStore(f: NetworkForm): Partial<AppConfig> {
-  return { ...f, dnsOverHttps: f.dnsOverHttps.trim(), siteRules: f.siteRules.filter((rule) => rule.hostPattern) }
+  return {
+    ...f,
+    dnsOverHttps: f.dnsOverHttps.trim(),
+    siteRules: f.siteRules.filter((rule) => rule.hostPattern),
+    proxyProfiles: f.proxyProfiles
+      .filter((profile) => profile.server.trim())
+      .map((profile) => ({
+        ...profile,
+        name: profile.name.trim(),
+        server: profile.server.trim(),
+        username: profile.username.trim(),
+      })),
+  }
 }
 
 // ── Form Validation ─────────────────────────────────────────────────
@@ -137,6 +151,9 @@ export function validateNetworkForm(f: NetworkForm): string | null {
     if (bittorrent && !isValidBtProxyUrl(f.proxy.server)) {
       return 'preferences.bt-proxy-unsupported-protocol'
     }
+  }
+  if (f.proxyProfiles.some((profile) => profile.server.trim() && !isValidAria2ProxyUrl(profile.server))) {
+    return 'preferences.invalid-proxy-url'
   }
   return null
 }

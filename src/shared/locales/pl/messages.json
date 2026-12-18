@@ -655,7 +655,11 @@
     "task-actions-section": "Akcje zadań",
     "request-section": "Żądania",
     "connection-section": "Połączenie",
-    "bt-protocol-section": "Protokół"
+    "bt-protocol-section": "Protokół",
+    "proxy-profiles": "Zapisane serwery proxy",
+    "proxy-profile-add": "Dodaj serwer proxy",
+    "proxy-profile-name": "Nazwa",
+    "proxy-profile-hint": "Serwery proxy wielokrotnego użytku. Wybierz jeden tutaj lub dla pojedynczego zadania pobierania."
   },
   "task": {
     "scope-all": "Wszystkie",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Upuść, aby dodać torrenty",
     "drop-torrent-only": "Można tu upuszczać tylko pliki .torrent",
     "connecting": "Łączenie…",
-    "drop-to-add": "Upuść, aby dodać"
+    "drop-to-add": "Upuść, aby dodać",
+    "proxy-saved": "Zapisany serwer proxy"
   },
   "media": {
     "probing": "Analizowanie multimediów",

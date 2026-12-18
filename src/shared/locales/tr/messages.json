@@ -655,7 +655,11 @@
     "task-actions-section": "Görev eylemleri",
     "request-section": "İstekler",
     "connection-section": "Bağlantı",
-    "bt-protocol-section": "Protokol"
+    "bt-protocol-section": "Protokol",
+    "proxy-profiles": "Kayıtlı proxy'ler",
+    "proxy-profile-add": "Proxy ekle",
+    "proxy-profile-name": "Ad",
+    "proxy-profile-hint": "Yeniden kullanılabilir proxy sunucuları. Burada veya tek bir indirme görevi için birini seçin."
   },
   "task": {
     "scope-all": "Tümü",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Torrent eklemek için bırakın",
     "drop-torrent-only": "Buraya yalnızca .torrent dosyaları bırakılabilir",
     "connecting": "Bağlanıyor…",
-    "drop-to-add": "Eklemek için bırakın"
+    "drop-to-add": "Eklemek için bırakın",
+    "proxy-saved": "Kayıtlı proxy"
   },
   "media": {
     "probing": "Medya inceleniyor",

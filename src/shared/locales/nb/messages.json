@@ -655,7 +655,11 @@
     "task-actions-section": "Oppgavehandlinger",
     "request-section": "Forespørsler",
     "connection-section": "Tilkobling",
-    "bt-protocol-section": "Protokoll"
+    "bt-protocol-section": "Protokoll",
+    "proxy-profiles": "Lagrede proxyer",
+    "proxy-profile-add": "Legg til proxy",
+    "proxy-profile-name": "Navn",
+    "proxy-profile-hint": "Gjenbrukbare proxyservere. Velg en her eller for en enkelt nedlastingsoppgave."
   },
   "task": {
     "scope-all": "Alle",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Slipp for å legge til torrenter",
     "drop-torrent-only": "Bare .torrent-filer kan slippes her",
     "connecting": "Kobler til…",
-    "drop-to-add": "Slipp for å legge til"
+    "drop-to-add": "Slipp for å legge til",
+    "proxy-saved": "Lagret proxy"
   },
   "media": {
     "probing": "Undersøker medier",

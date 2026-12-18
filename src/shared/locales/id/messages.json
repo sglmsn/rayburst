@@ -655,7 +655,11 @@
     "task-actions-section": "Tindakan tugas",
     "request-section": "Permintaan",
     "connection-section": "Koneksi",
-    "bt-protocol-section": "Protokol"
+    "bt-protocol-section": "Protokol",
+    "proxy-profiles": "Proxy tersimpan",
+    "proxy-profile-add": "Tambah proxy",
+    "proxy-profile-name": "Nama",
+    "proxy-profile-hint": "Server proxy yang dapat digunakan kembali. Pilih salah satu di sini atau untuk tugas unduhan individual."
   },
   "task": {
     "scope-all": "Semua",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "Lepaskan untuk menambahkan torrent",
     "drop-torrent-only": "Hanya file .torrent yang dapat dilepas di sini",
     "connecting": "Menghubungkan…",
-    "drop-to-add": "Lepas untuk menambahkan"
+    "drop-to-add": "Lepas untuk menambahkan",
+    "proxy-saved": "Proxy tersimpan"
   },
   "media": {
     "probing": "Memeriksa media",

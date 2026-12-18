@@ -53,6 +53,34 @@ describe('hydrateAppConfig', () => {
     expect(result.config.fileCategories).toEqual([])
   })
 
+  it('normalizes saved proxy profiles and records repairs', () => {
+    const result = hydrateAppConfig({
+      proxyProfiles: [
+        {
+          id: 'office',
+          name: ' Office ',
+          enabled: false,
+          server: ' http://10.0.0.2:8080 ',
+          username: ' user ',
+          password: 'pass',
+        },
+        { id: 'draft', name: 'Draft', enabled: true, server: '   ', username: '', password: '' },
+      ],
+    })
+
+    expect(result.config.proxyProfiles).toEqual([
+      {
+        id: 'office',
+        name: 'Office',
+        enabled: false,
+        server: 'http://10.0.0.2:8080',
+        username: 'user',
+        password: 'pass',
+      },
+    ])
+    expect(result.repairs).toContain('proxyProfiles')
+  })
+
   it('repairs user-agent profiles, rules, and recent profile ids', () => {
     const result = hydrateAppConfig({
       userAgentProfiles: [

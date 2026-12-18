@@ -1287,6 +1287,7 @@ defineExpose({ dismiss: () => handleClose(), reset, prepared: () => opening })
             :user-agent-profiles="preferenceStore.config.userAgentProfiles"
             :user-agent-rules="preferenceStore.config.userAgentRules"
             :recent-user-agent-profile-ids="preferenceStore.config.recentUserAgentProfileIds"
+            :proxy-profiles="preferenceStore.config.proxyProfiles"
             :media-mode="activeTab === ADD_TASK_TYPE.URI ? form.media?.mode : undefined"
             @update:media-mode="
               (mode) => {

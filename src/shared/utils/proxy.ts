@@ -1,7 +1,7 @@
 /** @fileoverview Proxy policy: mode normalization, URL building/validation,
  * scope checks, and aria2 engine option assembly. */
 import { PROXY_SCOPES } from '@shared/constants'
-import type { Aria2EngineOptions, ProxyConfig } from '@shared/types'
+import type { Aria2EngineOptions, ProxyConfig, ProxyProfile } from '@shared/types'
 
 // ── Modes ───────────────────────────────────────────────────────────
 
@@ -57,6 +57,46 @@ export function buildProxyUrlWithCredentials(proxy: ProxyEndpoint): string | nul
 
 export function hasProxyScope(proxy: Pick<ProxyConfig, 'scope'>, scope: string): boolean {
   return Array.isArray(proxy.scope) && proxy.scope.includes(scope)
+}
+
+/** The saved proxy whose server and credentials match the given fields. */
+export function findMatchingProxyProfile(
+  profiles: readonly ProxyProfile[],
+  endpoint: ProxyEndpoint,
+): ProxyProfile | undefined {
+  const server = endpoint.server?.trim() ?? ''
+  if (!server) return undefined
+  const username = endpoint.username?.trim() ?? ''
+  const password = endpoint.password ?? ''
+  return profiles.find(
+    (profile) =>
+      profile.server.trim() === server && profile.username.trim() === username && profile.password === password,
+  )
+}
+
+/** Hydrates saved proxies and drops entries that cannot describe a server. */
+export function normalizeProxyProfiles(value: unknown): ProxyProfile[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<string>()
+  const profiles: ProxyProfile[] = []
+  for (const item of value) {
+    if (typeof item !== 'object' || item === null) continue
+    const record = item as Record<string, unknown>
+    const server = typeof record.server === 'string' ? record.server.trim() : ''
+    if (!server) continue
+    const id = typeof record.id === 'string' && record.id.trim() ? record.id.trim() : crypto.randomUUID()
+    if (seen.has(id)) continue
+    seen.add(id)
+    profiles.push({
+      id,
+      name: typeof record.name === 'string' ? record.name.trim() : '',
+      enabled: typeof record.enabled === 'boolean' ? record.enabled : true,
+      server,
+      username: typeof record.username === 'string' ? record.username.trim() : '',
+      password: typeof record.password === 'string' ? record.password : '',
+    })
+  }
+  return profiles
 }
 
 // ── Engine proxy URL validation ─────────────────────────────────────

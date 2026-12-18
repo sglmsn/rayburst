@@ -655,7 +655,11 @@
     "task-actions-section": "اقدامات وظیفه",
     "request-section": "درخواست‌ها",
     "connection-section": "اتصال",
-    "bt-protocol-section": "پروتکل"
+    "bt-protocol-section": "پروتکل",
+    "proxy-profiles": "پروکسی‌های ذخیره‌شده",
+    "proxy-profile-add": "افزودن پروکسی",
+    "proxy-profile-name": "نام",
+    "proxy-profile-hint": "سرورهای پروکسی قابل‌استفادهٔ مجدد. یکی را اینجا یا برای یک وظیفهٔ دانلود انتخاب کنید."
   },
   "task": {
     "scope-all": "همه",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "برای افزودن تورنت رها کنید",
     "drop-torrent-only": "فقط فایل‌های .torrent را می‌توان اینجا رها کرد",
     "connecting": "در حال اتصال…",
-    "drop-to-add": "برای افزودن رها کنید"
+    "drop-to-add": "برای افزودن رها کنید",
+    "proxy-saved": "پروکسی ذخیره‌شده"
   },
   "media": {
     "probing": "در حال بررسی رسانه",

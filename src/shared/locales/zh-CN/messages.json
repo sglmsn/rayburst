@@ -655,7 +655,11 @@
     "task-actions-section": "任务操作",
     "request-section": "请求",
     "connection-section": "连接",
-    "bt-protocol-section": "协议"
+    "bt-protocol-section": "协议",
+    "proxy-profiles": "已保存的代理",
+    "proxy-profile-add": "添加代理",
+    "proxy-profile-name": "名称",
+    "proxy-profile-hint": "可复用的代理服务器，可在此处或单个下载任务中选择。"
   },
   "task": {
     "scope-all": "全部",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "松开以添加种子",
     "drop-torrent-only": "只能拖入 .torrent 种子文件",
     "connecting": "连接中…",
-    "drop-to-add": "松开以添加"
+    "drop-to-add": "松开以添加",
+    "proxy-saved": "已保存的代理"
   },
   "media": {
     "probing": "正在探测媒体",

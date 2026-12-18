@@ -655,7 +655,11 @@
     "task-actions-section": "작업 동작",
     "request-section": "요청",
     "connection-section": "연결",
-    "bt-protocol-section": "프로토콜"
+    "bt-protocol-section": "프로토콜",
+    "proxy-profiles": "저장된 프록시",
+    "proxy-profile-add": "프록시 추가",
+    "proxy-profile-name": "이름",
+    "proxy-profile-hint": "재사용 가능한 프록시 서버입니다. 여기 또는 개별 다운로드 작업에서 선택하세요."
   },
   "task": {
     "scope-all": "전체",
@@ -1008,7 +1012,8 @@
     "drop-torrent-release": "놓아서 토렌트 추가",
     "drop-torrent-only": ".torrent 파일만 끌어다 놓을 수 있습니다",
     "connecting": "연결 중…",
-    "drop-to-add": "놓아서 추가"
+    "drop-to-add": "놓아서 추가",
+    "proxy-saved": "저장된 프록시"
   },
   "media": {
     "probing": "미디어 분석 중",
